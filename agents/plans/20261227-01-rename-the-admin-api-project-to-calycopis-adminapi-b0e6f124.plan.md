@@ -158,8 +158,8 @@ python -m unittest discover -s tests/python -v
 
 ## Status
 
-status: in-progress
-details: Implemented and verified locally on branch `20261227-zrq-adminapi-rename`. Schema (11 tests) and Python client (6 tests) pass, and the Spring, Java client and Python packages build. Not committed yet. Publishing still requires the `CALYCOPIS_ADMINAPI_PUBLISH` Actions variable and a merge to `main`; the broker update is the follow-up plan.
+status: on-hold
+details: Committed as [`c0f9a46`](https://github.com/Zarquan/Calycopis-adminapi/commit/c0f9a46947e2bb91e93b1c3b4cf5d1c9a3a03c53) on branch `20261227-zrq-adminapi-rename`; schema (11 tests) and Python client (6 tests) pass, and the Spring, Java client and Python packages build. The pull request could not be created because both available GitHub tokens returned 403 for pull-request creation. Publishing also requires the `CALYCOPIS_ADMINAPI_PUBLISH` Actions variable and a merge to `main`. Restart by creating the pull request and granting the variable; the broker update is the follow-up plan.
 
 ## AIMetrics
 
@@ -192,6 +192,16 @@ AIMetrics: [
     "model": "deepseek-flash",
     "contribution": {
       "value": 8,
+      "units": "%"
+      }
+    },
+    {
+    "timestamp": "2026-12-27T06:19:28",
+    "name": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "model": "deepseek-flash",
+    "contribution": {
+      "value": 4,
       "units": "%"
       }
     }
