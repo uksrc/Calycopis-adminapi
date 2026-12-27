@@ -22,6 +22,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 8,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -39,8 +49,8 @@ source "${basepath}/bin/maven-home.sh"
 # Generate the Python client code.
 pushd "${basepath:?}/codegen/python/client/"
     ./mvnw \
-        "-Drevision=${CALYCOPIS_CECROPS_PYTHON_VERSION:?}" \
-        "-Dcalycopis.schema.file=/tmp/${CALYCOPIS_CECROPS_SCHEMA_FILE:?}" \
+        "-Drevision=${CALYCOPIS_ADMINAPI_PYTHON_VERSION:?}" \
+        "-Dcalycopis.schema.file=/tmp/${CALYCOPIS_ADMINAPI_SCHEMA_FILE:?}" \
         clean generate-sources
 popd
 
@@ -49,7 +59,7 @@ popd
 pushd "${basepath:?}/codegen/python/client/"
     cp -R \
         wrappers \
-        target/calycopis_cecrops_client/wrappers
+        target/calycopis_adminapi_client/wrappers
 popd
 
 #

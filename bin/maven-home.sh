@@ -22,16 +22,26 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 10,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
 # Make Maven usable when the current HOME is not writable.
 #
 
-write_test="${HOME:-}/.calycopis-cecrops-write-test"
+write_test="${HOME:-}/.calycopis-adminapi-write-test"
 if [ -z "${HOME:-}" ] || ! touch "${write_test}" 2>/dev/null
 then
-    export HOME="${TMPDIR:-/tmp}/calycopis-cecrops-maven-home"
+    export HOME="${TMPDIR:-/tmp}/calycopis-adminapi-maven-home"
     mkdir -p "${HOME}"
     export MAVEN_USER_HOME="${HOME}/.m2"
     export MAVEN_OPTS="${MAVEN_OPTS:-} -Duser.home=${HOME} -Dmaven.repo.local=${MAVEN_USER_HOME}/repository"

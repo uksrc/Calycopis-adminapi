@@ -119,5 +119,5 @@ is visible when the plan is rendered.
 
 <!-- local:start -->
 This convention was imported from Calycopis-broker. The first plan in this
-project is the Cecrops admin OpenAPI plan under `agents/plans/`.
+project is the admin API schema plan under `agents/plans/`.
 <!-- local:end -->

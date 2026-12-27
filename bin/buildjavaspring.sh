@@ -22,6 +22,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 9,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -39,7 +49,7 @@ source "${basepath}/bin/maven-home.sh"
 # Build the Java Spring Maven project.
 pushd "${basepath:?}/codegen/java/spring/"
     ./mvnw \
-        "-Drevision=${CALYCOPIS_CECROPS_SPRING_VERSION:?}" \
-        "-Dcalycopis.schema.file=/tmp/${CALYCOPIS_CECROPS_SCHEMA_FILE:?}" \
+        "-Drevision=${CALYCOPIS_ADMINAPI_SPRING_VERSION:?}" \
+        "-Dcalycopis.schema.file=/tmp/${CALYCOPIS_ADMINAPI_SCHEMA_FILE:?}" \
         clean install
 popd

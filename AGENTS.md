@@ -41,11 +41,21 @@
         "value": 1,
         "units": "%"
         }
+      },
+      {
+      "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+      "name": "@deepseek-ai/dsh",
+      "version": "0.2.2-rc.5",
+      "model": "deepseek-flash",
+      "contribution": {
+        "value": 21,
+        "units": "%"
+        }
       }
     ]
 -->
 
-# Calycopis-cecrops
+# Calycopis-adminapi
 
 OpenAPI schema and generated packages for the Calycopis-broker admin API.
 
@@ -56,31 +66,31 @@ OpenAPI schema and generated packages for the Calycopis-broker admin API.
   allocations, compute policies, storage pools and allocations, and storage
   policies.
 * The source schema is split between
-  `schema/v1.0/calycopis-cecrops.yaml` for the paths and
-  `schema/v1.0/cecrops-components.yaml` for the schemas.
+  `schema/v1.0/calycopis-adminapi.yaml` for the paths and
+  `schema/v1.0/adminapi-components.yaml` for the schemas.
 * The Isobeon submodule merges those files into a single schema under `/tmp` for
   the code generators.
 * Code is generated for a Java Spring Boot server-stub jar, a Java client jar and
   a Python client package.
 * All Java and Python clients use JSON. The server interface also declares YAML.
   YAML transport is left to
-  [issue #2](https://github.com/uksrc/Calycopis-cecrops/issues/2) for curl-based
+  [issue #2](https://github.com/uksrc/Calycopis-adminapi/issues/2) for curl-based
   tests, rather than being exercised by the generated clients.
 * Versions are read from `config.yaml` by `bin/versions.sh`.
 
 ## Project structure
 
-* `schema/v1.0/calycopis-cecrops.yaml` — the top-level schema, including all
+* `schema/v1.0/calycopis-adminapi.yaml` — the top-level schema, including all
   paths, parameters, media types and responses.
-* `schema/v1.0/cecrops-components.yaml` — the shared request, response, update,
+* `schema/v1.0/adminapi-components.yaml` — the shared request, response, update,
   policy, identity, message and problem schemas.
 * `isobeon/` — the schema pre-processor (git submodule). It resolves `$ref`
   references and writes the combined schema.
 * `bin/` — schema and package build scripts.
   * `versions.sh` — reads `config.yaml` and exports the
-    `CALYCOPIS_CECROPS_*` variables.
+    `CALYCOPIS_ADMINAPI_*` variables.
   * `buildschema.sh` — runs Isobeon and writes
-    `/tmp/calycopis-cecrops-1.0.0.yaml`.
+    `/tmp/calycopis-adminapi-1.0.0.yaml`.
   * `buildjavaspring.sh` — builds the Spring server-stub jar.
   * `buildjavaclient.sh` — builds the Java client jar.
   * `buildpythonclient.sh` — builds the Python client wheel and copies in the
@@ -104,13 +114,13 @@ OpenAPI schema and generated packages for the Calycopis-broker admin API.
 * `application/json` and `application/yaml` are the only advertised request and
   success response media types. XML is not part of this project.
 * Every error response uses `application/problem+json` and the
-  `CecropsProblemDetails` schema. Errors are not negotiated through `Accept`.
+  `AdminProblemDetails` schema. Errors are not negotiated through `Accept`.
 * Successful writes use `200`, `201`, `303` with `Location`, or `204` in line
   with the existing broker behaviour. Allocation creation is currently the only
-  `303` success; [issue #4](https://github.com/uksrc/Calycopis-cecrops/issues/4)
+  `303` success; [issue #4](https://github.com/uksrc/Calycopis-adminapi/issues/4)
   recommends changing it to `201` with a response body.
 * Every pool, allocation and policy update is a `POST` to the resource URL with
-  a `CecropsUpdate` body. The required `kind` member selects the concrete update
+  an `AdminUpdate` body. The required `kind` member selects the concrete update
   variant. Pool updates are partial; allocation and policy updates replace the
   editable values.
 * Compute policies use the kinds `memory-floor`, `memory-ceiling`, `owner` and
@@ -119,7 +129,7 @@ OpenAPI schema and generated packages for the Calycopis-broker admin API.
 * `ADMIN` authentication is enforced by the service. The schema documents
   `401` and `403` but does not declare a security scheme, following
   `Calycopis-openapi`.
-* Schema component and generated model names use the `Cecrops` prefix so they do
+* Schema component and generated model names use the `Admin` prefix so they do
   not collide with the `Ivoa` classes the broker imports from
   `Calycopis-openapi`.
 
@@ -148,7 +158,7 @@ to export them. The build scripts source this file themselves.
 bin/buildschema.sh
 ```
 
-The command writes `/tmp/calycopis-cecrops-1.0.0.yaml`. Validate and check the
+The command writes `/tmp/calycopis-adminapi-1.0.0.yaml`. Validate and check the
 inventory with:
 
 ```bash
@@ -166,10 +176,10 @@ bin/buildpythonclient.sh
 The Java builds install their jars into the local Maven repository. The Python
 build writes the wheel and source distribution under
 `codegen/python/client/target/dist/`. The generated package is
-`calycopis_cecrops_client`. Install the wheel and run the client tests with:
+`calycopis_adminapi_client`. Install the wheel and run the client tests with:
 
 ```bash
-pip install codegen/python/client/target/dist/calycopis_cecrops_client-*.whl
+pip install codegen/python/client/target/dist/calycopis_adminapi_client-*.whl
 python -m unittest discover -s tests/python -v
 ```
 
@@ -184,33 +194,33 @@ python -m unittest discover -s tests/schema -v
 bin/buildjavaspring.sh
 bin/buildjavaclient.sh
 bin/buildpythonclient.sh
-pip install codegen/python/client/target/dist/calycopis_cecrops_client-*.whl
+pip install codegen/python/client/target/dist/calycopis_adminapi_client-*.whl
 python -m unittest discover -s tests/python -v
 ```
 
 ## Versions
 
-* `openapi.schema.version` — the schema version and combined-schema filename.
-* `openapi.schema.path` — the schema directory under `schema/`.
-* `openapi.spring.version` — the Java Spring and Java client versions.
-* `openapi.python.version` — the Python client version.
+* `adminapi.schema.version` — the schema version and combined-schema filename.
+* `adminapi.schema.path` — the schema directory under `schema/`.
+* `adminapi.spring.version` — the Java Spring and Java client versions.
+* `adminapi.python.version` — the Python client version.
 
 The versions are applied to the combined schema filename, the Maven revisions
 and the generated Python package metadata.
 
 ## Generated packages
 
-* Spring project: `net.ivoa.calycopis:calycopis-cecrops-spring:1.0.0-SNAPSHOT`
-* Java client: `net.ivoa.calycopis:calycopis-cecrops-client:1.0.0-SNAPSHOT`
-* Python package: `calycopis-cecrops-client`, import package
-  `calycopis_cecrops_client`, version `1.0.0.dev0`
+* Spring project: `net.ivoa.calycopis:calycopis-adminapi-spring:1.0.0-SNAPSHOT`
+* Java client: `net.ivoa.calycopis:calycopis-adminapi-client:1.0.0-SNAPSHOT`
+* Python package: `calycopis-adminapi-client`, import package
+  `calycopis_adminapi_client`, version `1.0.0.dev0`
 
 Generated output under `*/target/` is not committed. Generated source is not
 edited by hand; project-specific behaviour belongs in the wrappers or in the
 host application.
 
 The generated Java client does not follow the `303` allocation-create redirect;
-[issue #4](https://github.com/uksrc/Calycopis-cecrops/issues/4) tracks changing
+[issue #4](https://github.com/uksrc/Calycopis-adminapi/issues/4) tracks changing
 those responses to `201`.
 
 ## Content negotiation and YAML
@@ -218,7 +228,7 @@ those responses to `201`.
 The server schema declares both JSON and YAML. The generated Java and Python
 clients use JSON only, matching the `Calycopis-openapi` clients. The server's
 YAML transport is left to
-[issue #2](https://github.com/uksrc/Calycopis-cecrops/issues/2) for curl-based
+[issue #2](https://github.com/uksrc/Calycopis-adminapi/issues/2) for curl-based
 tests; this project does not include those tests. Do not add YAML client
 adapters as part of unrelated work.
 
@@ -227,7 +237,7 @@ adapters as part of unrelated work.
 `.github/workflows/build-packages.yml` builds the combined schema, validates it,
 runs the schema tests, builds all three packages and uploads them as workflow
 artifacts. Publishing to the UKSRC package repositories is limited to pushes to
-`main` in `uksrc/Calycopis-cecrops`.
+`main` in `uksrc/Calycopis-adminapi`.
 
 ## Coding rules
 

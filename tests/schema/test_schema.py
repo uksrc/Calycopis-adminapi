@@ -37,6 +37,16 @@
 #       "value": 1,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 29,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -50,8 +60,8 @@ from openapi_spec_validator import validate
 
 
 SCHEMA_FILE = Path("/tmp") / os.environ.get(
-    "CALYCOPIS_CECROPS_SCHEMA_FILE",
-    "calycopis-cecrops-1.0.0.yaml",
+    "CALYCOPIS_ADMINAPI_SCHEMA_FILE",
+    "calycopis-adminapi-1.0.0.yaml",
 )
 
 EXPECTED_OPERATIONS = {
@@ -114,7 +124,7 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
     def test_problem_details_allow_extension_members(self):
-        problem = self.spec["components"]["schemas"]["CecropsProblemDetails"]
+        problem = self.spec["components"]["schemas"]["AdminProblemDetails"]
         self.assertIs(True, problem.get("additionalProperties"))
 
     def test_success_responses_are_json_and_yaml(self):
@@ -170,28 +180,28 @@ class SchemaTests(unittest.TestCase):
             operation = self.spec["paths"][path]["post"]
             for media_type, media in operation["requestBody"]["content"].items():
                 self.assertEqual(
-                    "#/components/schemas/CecropsUpdate",
+                    "#/components/schemas/AdminUpdate",
                     media["schema"]["$ref"],
                     f"{path} {media_type}",
                 )
 
     def test_update_discriminator_covers_every_update_schema(self):
-        update = self.spec["components"]["schemas"]["CecropsUpdate"]
+        update = self.spec["components"]["schemas"]["AdminUpdate"]
         mapping = update["discriminator"]["mapping"]
         self.assertEqual("kind", update["discriminator"]["propertyName"])
         expected_kinds = {
-            "uri:compute-pool-update": "CecropsComputePoolUpdate",
-            "uri:storage-pool-update": "CecropsStoragePoolUpdate",
-            "uri:compute-allocation-update": "CecropsComputeAllocationUpdate",
-            "uri:storage-allocation-update": "CecropsStorageAllocationUpdate",
-            "uri:compute-memory-floor-policy-update": "CecropsComputeMemoryFloorPolicyUpdate",
-            "uri:compute-memory-ceiling-policy-update": "CecropsComputeMemoryCeilingPolicyUpdate",
-            "uri:compute-owner-policy-update": "CecropsComputeOwnerPolicyUpdate",
-            "uri:compute-time-window-policy-update": "CecropsComputeTimeWindowPolicyUpdate",
-            "uri:storage-size-floor-policy-update": "CecropsStorageSizeFloorPolicyUpdate",
-            "uri:storage-size-ceiling-policy-update": "CecropsStorageSizeCeilingPolicyUpdate",
-            "uri:storage-owner-policy-update": "CecropsStorageOwnerPolicyUpdate",
-            "uri:storage-time-window-policy-update": "CecropsStorageTimeWindowPolicyUpdate",
+            "uri:compute-pool-update": "AdminComputePoolUpdate",
+            "uri:storage-pool-update": "AdminStoragePoolUpdate",
+            "uri:compute-allocation-update": "AdminComputeAllocationUpdate",
+            "uri:storage-allocation-update": "AdminStorageAllocationUpdate",
+            "uri:compute-memory-floor-policy-update": "AdminComputeMemoryFloorPolicyUpdate",
+            "uri:compute-memory-ceiling-policy-update": "AdminComputeMemoryCeilingPolicyUpdate",
+            "uri:compute-owner-policy-update": "AdminComputeOwnerPolicyUpdate",
+            "uri:compute-time-window-policy-update": "AdminComputeTimeWindowPolicyUpdate",
+            "uri:storage-size-floor-policy-update": "AdminStorageSizeFloorPolicyUpdate",
+            "uri:storage-size-ceiling-policy-update": "AdminStorageSizeCeilingPolicyUpdate",
+            "uri:storage-owner-policy-update": "AdminStorageOwnerPolicyUpdate",
+            "uri:storage-time-window-policy-update": "AdminStorageTimeWindowPolicyUpdate",
         }
         self.assertEqual(
             set(expected_kinds),
@@ -207,39 +217,39 @@ class SchemaTests(unittest.TestCase):
             return "#/components/schemas/" + name
         self.assertEqual(
             {
-                "memory-floor": mapped("CecropsComputeMemoryFloorPolicy"),
-                "memory-ceiling": mapped("CecropsComputeMemoryCeilingPolicy"),
-                "owner": mapped("CecropsComputeOwnerPolicy"),
-                "time-window": mapped("CecropsComputeTimeWindowPolicy"),
+                "memory-floor": mapped("AdminComputeMemoryFloorPolicy"),
+                "memory-ceiling": mapped("AdminComputeMemoryCeilingPolicy"),
+                "owner": mapped("AdminComputeOwnerPolicy"),
+                "time-window": mapped("AdminComputeTimeWindowPolicy"),
             },
-            schemas["CecropsComputePolicy"]["discriminator"]["mapping"],
+            schemas["AdminComputePolicy"]["discriminator"]["mapping"],
         )
         self.assertEqual(
             {
-                "size-floor": mapped("CecropsStorageSizeFloorPolicy"),
-                "size-ceiling": mapped("CecropsStorageSizeCeilingPolicy"),
-                "owner": mapped("CecropsStorageOwnerPolicy"),
-                "time-window": mapped("CecropsStorageTimeWindowPolicy"),
+                "size-floor": mapped("AdminStorageSizeFloorPolicy"),
+                "size-ceiling": mapped("AdminStorageSizeCeilingPolicy"),
+                "owner": mapped("AdminStorageOwnerPolicy"),
+                "time-window": mapped("AdminStorageTimeWindowPolicy"),
             },
-            schemas["CecropsStoragePolicy"]["discriminator"]["mapping"],
+            schemas["AdminStoragePolicy"]["discriminator"]["mapping"],
         )
         self.assertEqual(
             {
-                "memory-floor": mapped("CecropsComputeMemoryFloorPolicyCreate"),
-                "memory-ceiling": mapped("CecropsComputeMemoryCeilingPolicyCreate"),
-                "owner": mapped("CecropsComputeOwnerPolicyCreate"),
-                "time-window": mapped("CecropsComputeTimeWindowPolicyCreate"),
+                "memory-floor": mapped("AdminComputeMemoryFloorPolicyCreate"),
+                "memory-ceiling": mapped("AdminComputeMemoryCeilingPolicyCreate"),
+                "owner": mapped("AdminComputeOwnerPolicyCreate"),
+                "time-window": mapped("AdminComputeTimeWindowPolicyCreate"),
             },
-            schemas["CecropsComputePolicyCreate"]["discriminator"]["mapping"],
+            schemas["AdminComputePolicyCreate"]["discriminator"]["mapping"],
         )
         self.assertEqual(
             {
-                "size-floor": mapped("CecropsStorageSizeFloorPolicyCreate"),
-                "size-ceiling": mapped("CecropsStorageSizeCeilingPolicyCreate"),
-                "owner": mapped("CecropsStorageOwnerPolicyCreate"),
-                "time-window": mapped("CecropsStorageTimeWindowPolicyCreate"),
+                "size-floor": mapped("AdminStorageSizeFloorPolicyCreate"),
+                "size-ceiling": mapped("AdminStorageSizeCeilingPolicyCreate"),
+                "owner": mapped("AdminStorageOwnerPolicyCreate"),
+                "time-window": mapped("AdminStorageTimeWindowPolicyCreate"),
             },
-            schemas["CecropsStoragePolicyCreate"]["discriminator"]["mapping"],
+            schemas["AdminStoragePolicyCreate"]["discriminator"]["mapping"],
         )
 
     def test_allocation_creation_redirects_with_location(self):

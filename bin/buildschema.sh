@@ -22,6 +22,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 10,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -36,5 +46,5 @@ source "${basepath}/bin/versions.sh" "${basepath}/config.yaml"
 
 python \
     "${basepath}/isobeon/schema-processor.py" \
-        "${basepath}/schema/${CALYCOPIS_CECROPS_SCHEMA_PATH:?}/calycopis-cecrops.yaml" \
-        "/tmp/${CALYCOPIS_CECROPS_SCHEMA_FILE:?}"
+        "${basepath}/schema/${CALYCOPIS_ADMINAPI_SCHEMA_PATH:?}/calycopis-adminapi.yaml" \
+        "/tmp/${CALYCOPIS_ADMINAPI_SCHEMA_FILE:?}"

@@ -27,6 +27,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 19,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -38,19 +48,19 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from uuid import UUID
 
-from calycopis_cecrops_client import ApiException
-from calycopis_cecrops_client.models import (
-    CecropsComputeAllocation,
-    CecropsComputeAllocationCreate,
-    CecropsComputeMemoryFloorPolicy,
-    CecropsComputePolicy,
-    CecropsComputePoolCreate,
-    CecropsComputePoolUpdate,
-    CecropsIdentityCreate,
-    CecropsProblemDetails,
-    CecropsUpdate,
+from calycopis_adminapi_client import ApiException
+from calycopis_adminapi_client.models import (
+    AdminComputeAllocation,
+    AdminComputeAllocationCreate,
+    AdminComputeMemoryFloorPolicy,
+    AdminComputePolicy,
+    AdminComputePoolCreate,
+    AdminComputePoolUpdate,
+    AdminIdentityCreate,
+    AdminProblemDetails,
+    AdminUpdate,
 )
-from calycopis_cecrops_client.wrappers import CecropsAdminClient
+from calycopis_adminapi_client.wrappers import AdminClient
 
 
 POOL_UUID = UUID("5b2f5cc8-4f1c-4e4e-9c14-0d4c17c6a2e3")
@@ -166,7 +176,7 @@ class ClientTests(unittest.TestCase):
 
     def setUp(self):
         TestHandler.requests = []
-        self.client = CecropsAdminClient(
+        self.client = AdminClient(
             host=self.host,
             username="admin",
             password="secret",
@@ -174,7 +184,7 @@ class ClientTests(unittest.TestCase):
 
     def test_generated_client_uses_json_and_basic_auth(self):
         pool = self.client.compute_pools.compute_pool_create(
-            CecropsComputePoolCreate(name="default", description="Default compute pool")
+            AdminComputePoolCreate(name="default", description="Default compute pool")
         )
         self.assertEqual(POOL_UUID, pool.uuid)
 
@@ -184,7 +194,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(f"Basic {expected}", request["headers"]["Authorization"])
 
     def test_update_body_carries_kind(self):
-        update = CecropsComputePoolUpdate(kind="uri:compute-pool-update", priority=7)
+        update = AdminComputePoolUpdate(kind="uri:compute-pool-update", priority=7)
         pool = self.client.compute_pools.compute_pool_update(POOL_UUID, update)
         self.assertEqual(7, pool.priority)
         request = TestHandler.requests[-1]
@@ -193,15 +203,15 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(7, request["json"]["priority"])
 
     def test_update_discriminator_decodes_concrete_model(self):
-        update = CecropsUpdate.from_dict({
+        update = AdminUpdate.from_dict({
             "kind": "uri:compute-pool-update",
             "priority": 7,
         })
-        self.assertIsInstance(update, CecropsComputePoolUpdate)
+        self.assertIsInstance(update, AdminComputePoolUpdate)
         self.assertEqual("uri:compute-pool-update", update.kind)
 
     def test_policy_response_discriminator_decodes_concrete_model(self):
-        policy = CecropsComputePolicy.from_dict({
+        policy = AdminComputePolicy.from_dict({
             "uuid": "a5d4c8de-79b4-4fb3-9913-4c0e829b2c9e",
             "pool": str(POOL_UUID),
             "kind": "memory-floor",
@@ -209,15 +219,15 @@ class ClientTests(unittest.TestCase):
             "minimumMemory": 8,
             "created": NOW,
         })
-        self.assertIsInstance(policy, CecropsComputeMemoryFloorPolicy)
+        self.assertIsInstance(policy, AdminComputeMemoryFloorPolicy)
         self.assertEqual(8, policy.minimum_memory)
 
     def test_problem_details_decode_from_client_exception(self):
         with self.assertRaises(ApiException) as caught:
             self.client.admin_identity.admin_identity_create(
-                CecropsIdentityCreate(username="existing", password="secret")
+                AdminIdentityCreate(username="existing", password="secret")
             )
-        problem = CecropsProblemDetails.from_json(caught.exception.body)
+        problem = AdminProblemDetails.from_json(caught.exception.body)
         self.assertEqual("urn:ivoa:calycopis:error:invalid-identity", problem.type)
         self.assertEqual(400, problem.status)
         self.assertEqual("Invalid identity request", problem.title)
@@ -225,9 +235,9 @@ class ClientTests(unittest.TestCase):
     def test_allocation_create_follows_location(self):
         allocation = self.client.create_compute_allocation(
             POOL_UUID,
-            CecropsComputeAllocationCreate(cores=4, memory=8),
+            AdminComputeAllocationCreate(cores=4, memory=8),
         )
-        self.assertIsInstance(allocation, CecropsComputeAllocation)
+        self.assertIsInstance(allocation, AdminComputeAllocation)
         self.assertEqual(ALLOCATION_UUID, allocation.uuid)
         self.assertEqual(4, allocation.cores)
         self.assertEqual("application/json", TestHandler.requests[0]["headers"]["Content-Type"])
