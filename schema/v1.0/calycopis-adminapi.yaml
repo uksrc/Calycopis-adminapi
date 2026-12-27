@@ -31,6 +31,16 @@
 #       "value": 1,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 27,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -64,26 +74,26 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsIdentityCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminIdentityCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsIdentityCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminIdentityCreate
       responses:
         '201':
           description: Created - the new identity.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsAdminIdentity
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminIdentity
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsAdminIdentity
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminIdentity
         '400':
           description: Bad Request - the identity request is invalid.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
               examples:
                 problem:
                   summary: Example problem details
@@ -98,37 +108,37 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - an identity with this username already exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/compute:
     get:
       operationId: ComputePoolList
@@ -144,36 +154,36 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputePoolCreate
       tags:
@@ -185,10 +195,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePoolCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePoolCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePoolCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePoolCreate
       responses:
         '201':
           description: Created - the compute pool was created.
@@ -202,52 +212,52 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
         '400':
           description: Bad Request - the compute pool request is invalid.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a compute pool with this name already exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/compute/{uuid}:
     parameters:
     - name: uuid
@@ -270,7 +280,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
               examples:
                 example:
                   summary: Example JSON response
@@ -283,7 +293,7 @@ paths:
                     created: '2026-12-23T12:00:00Z'
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
               examples:
                 example:
                   summary: Example YAML response
@@ -299,31 +309,31 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputePoolUpdate
       tags:
@@ -335,62 +345,62 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated compute pool.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePool
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no compute pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/compute/{poolUuid}/allocations:
     parameters:
     - name: poolUuid
@@ -415,42 +425,42 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
         '404':
           description: Not Found - no compute pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputePoolAllocationCreate
       tags:
@@ -462,10 +472,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocationCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocationCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocationCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocationCreate
       responses:
         '303':
           description: See Other - the allocation was created; follow the Location header.
@@ -481,43 +491,43 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no compute pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - the allocation would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/allocations/compute/{uuid}:
     parameters:
     - name: uuid
@@ -540,40 +550,40 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
         '404':
           description: Not Found - no compute allocation with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputeAllocationUpdate
       tags:
@@ -585,68 +595,68 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated compute allocation.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputeAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputeAllocation
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no compute allocation with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - the allocation would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     delete:
       operationId: ComputeAllocationDelete
       tags:
@@ -661,31 +671,31 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - deletion would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/compute/{poolUuid}/policies:
     parameters:
     - name: poolUuid
@@ -710,42 +720,42 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
         '404':
           description: Not Found - no compute pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputePoolPolicyCreate
       tags:
@@ -757,10 +767,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicyCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicyCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicyCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicyCreate
       responses:
         '201':
           description: Created - the compute policy was created.
@@ -774,58 +784,58 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
         '400':
           description: Bad Request - the compute policy request is invalid.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no compute pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a policy with this name already exists in the pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/policies/compute/{uuid}:
     parameters:
     - name: uuid
@@ -848,40 +858,40 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
         '404':
           description: Not Found - no compute policy with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: ComputePolicyUpdate
       tags:
@@ -893,68 +903,68 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated compute policy.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsComputePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminComputePolicy
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no compute policy with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a policy with this name already exists in the pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     delete:
       operationId: ComputePolicyDelete
       tags:
@@ -969,25 +979,25 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/storage:
     get:
       operationId: StoragePoolList
@@ -1003,36 +1013,36 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StoragePoolCreate
       tags:
@@ -1044,10 +1054,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePoolCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePoolCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePoolCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePoolCreate
       responses:
         '201':
           description: Created - the storage pool was created.
@@ -1061,52 +1071,52 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
         '400':
           description: Bad Request - the storage pool request is invalid.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a storage pool with this name already exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/storage/{uuid}:
     parameters:
     - name: uuid
@@ -1129,40 +1139,40 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StoragePoolUpdate
       tags:
@@ -1174,62 +1184,62 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated storage pool.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePool
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePool
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/storage/{poolUuid}/allocations:
     parameters:
     - name: poolUuid
@@ -1254,42 +1264,42 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StoragePoolAllocationCreate
       tags:
@@ -1301,10 +1311,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocationCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocationCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocationCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocationCreate
       responses:
         '303':
           description: See Other - the allocation was created; follow the Location header.
@@ -1320,43 +1330,43 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - the allocation would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/allocations/storage/{uuid}:
     parameters:
     - name: uuid
@@ -1379,40 +1389,40 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
         '404':
           description: Not Found - no storage allocation with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StorageAllocationUpdate
       tags:
@@ -1424,68 +1434,68 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated storage allocation.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStorageAllocation
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStorageAllocation
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no storage allocation with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - the allocation would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     delete:
       operationId: StorageAllocationDelete
       tags:
@@ -1500,31 +1510,31 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - deletion would over-commit its pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/pools/storage/{poolUuid}/policies:
     parameters:
     - name: poolUuid
@@ -1549,42 +1559,42 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
             application/yaml:
               schema:
                 type: array
                 items:
-                  $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                  $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StoragePoolPolicyCreate
       tags:
@@ -1596,10 +1606,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicyCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicyCreate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicyCreate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicyCreate
       responses:
         '201':
           description: Created - the storage policy was created.
@@ -1613,58 +1623,58 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
         '400':
           description: Bad Request - the storage policy request is invalid.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no storage pool with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a policy with this name already exists in the pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
   /admin/policies/storage/{uuid}:
     parameters:
     - name: uuid
@@ -1687,40 +1697,40 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
         '404':
           description: Not Found - no storage policy with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     post:
       operationId: StoragePolicyUpdate
       tags:
@@ -1732,68 +1742,68 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
           application/yaml:
             schema:
-              $ref: ./cecrops-components.yaml#/components/schemas/CecropsUpdate
+              $ref: ./adminapi-components.yaml#/components/schemas/AdminUpdate
       responses:
         '200':
           description: OK - the updated storage policy.
           content:
             application/json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
             application/yaml:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsStoragePolicy
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminStoragePolicy
         '400':
           description: Bad Request - the request body is malformed or violates the schema.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '404':
           description: Not Found - no storage policy with this UUID exists.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '409':
           description: Conflict - a policy with this name already exists in the pool.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '406':
           description: 'Not Acceptable - use Accept: application/json or application/yaml.'
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '415':
           description: Unsupported Media Type - use application/json or application/yaml.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
     delete:
       operationId: StoragePolicyDelete
       tags:
@@ -1808,22 +1818,22 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '401':
           description: Unauthorized - no authenticated identity was supplied.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         '403':
           description: Forbidden - the authenticated identity does not have the ADMIN authority.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails
         default:
           description: An RFC 9457 problem details response for any other error.
           content:
             application/problem+json:
               schema:
-                $ref: ./cecrops-components.yaml#/components/schemas/CecropsProblemDetails
+                $ref: ./adminapi-components.yaml#/components/schemas/AdminProblemDetails

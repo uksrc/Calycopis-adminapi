@@ -41,29 +41,35 @@
         "value": 1,
         "units": "%"
         }
+      },
+      {
+      "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+      "name": "@deepseek-ai/dsh",
+      "version": "0.2.2-rc.5",
+      "model": "deepseek-flash",
+      "contribution": {
+        "value": 17,
+        "units": "%"
+        }
       }
     ]
 -->
 
-# Calycopis-cecrops
+# Calycopis-adminapi
 
 OpenAPI schema and generated packages for the Calycopis-broker admin API.
-
-This project is named after the red-banded hairstreak
-([Calycopis cecrops](https://en.wikipedia.org/wiki/Red-banded_hairstreak))
-butterfly.
 
 ## What this project provides
 
 * An **OpenAPI 3.1.0 schema** for the `/admin` interface of the
-  Calycopis-broker, with all paths in `schema/v1.0/calycopis-cecrops.yaml` and
-  the shared components in `schema/v1.0/cecrops-components.yaml`.
+  Calycopis-broker, with all paths in `schema/v1.0/calycopis-adminapi.yaml` and
+  the shared components in `schema/v1.0/adminapi-components.yaml`.
 * **Isobeon**, as a git submodule, which merges the separate schema files into
   one file for the code generators.
 * Generated packages built with the `openapi-generator-maven-plugin`:
-  * **Java Spring Boot server stubs** — `net.ivoa.calycopis:calycopis-cecrops-spring`
-  * **Java client** — `net.ivoa.calycopis:calycopis-cecrops-client`
-  * **Python client** — `calycopis_cecrops_client`, including a small hand-written
+  * **Java Spring Boot server stubs** — `net.ivoa.calycopis:calycopis-adminapi-spring`
+  * **Java client** — `net.ivoa.calycopis:calycopis-adminapi-client`
+  * **Python client** — `calycopis_adminapi_client`, including a small hand-written
     `wrappers/` layer.
 * Schema checks, package tests, and GitHub Actions for the combined schema and
   the three generated packages.
@@ -97,7 +103,7 @@ The schema advertises `application/json` and `application/yaml` for server
 request and success response bodies. `Content-Type` selects the request
 representation and `Accept` selects a successful response representation.
 Every error response is an RFC 9457 `application/problem+json`
-`CecropsProblemDetails` document.
+`AdminProblemDetails` document.
 
 Pool, allocation and policy updates are `POST` commands with a required `kind`
 discriminator. The server path identifies the target and the update variant
@@ -106,12 +112,12 @@ carries the complete set of changes.
 The generated Java and Python clients follow the `Calycopis-openapi` pattern and
 use JSON. YAML client transport is intentionally not implemented. The server's
 YAML transport is therefore not exercised by the generated client tests; the
-upstream [issue #2](https://github.com/uksrc/Calycopis-cecrops/issues/2) tracks
+upstream [issue #2](https://github.com/uksrc/Calycopis-adminapi/issues/2) tracks
 the follow-up curl-based tests.
 
 Allocation creation currently returns `303` with a `Location` header. The
 generated Java client treats that as an error because the operation has no 2xx
-response; [issue #4](https://github.com/uksrc/Calycopis-cecrops/issues/4)
+response; [issue #4](https://github.com/uksrc/Calycopis-adminapi/issues/4)
 recommends changing both allocation create operations to `201 Created` with a
 response body.
 
@@ -135,12 +141,12 @@ bin/buildjavaclient.sh
 bin/buildjavaspring.sh
 bin/buildpythonclient.sh
 
-pip install codegen/python/client/target/dist/calycopis_cecrops_client-*.whl
+pip install codegen/python/client/target/dist/calycopis_adminapi_client-*.whl
 python -m unittest discover -s tests/python -v
 ```
 
 The build scripts read the versions from `config.yaml` via `bin/versions.sh`
-and use the merged schema under `/tmp/calycopis-cecrops-1.0.0.yaml`. The
+and use the merged schema under `/tmp/calycopis-adminapi-1.0.0.yaml`. The
 generated Python package is written to `codegen/python/client/target/dist/`.
 
 See [AGENTS.md](AGENTS.md) for the detailed project structure, build sequence,

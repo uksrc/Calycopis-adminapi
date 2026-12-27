@@ -27,12 +27,22 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 11,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
 
 """Hand-written helpers for the generated Calycopis admin client."""
 
-from calycopis_cecrops_client.wrappers.admin_client import CecropsAdminClient
+from calycopis_adminapi_client.wrappers.admin_client import AdminClient
 
-__all__ = ["CecropsAdminClient"]
+__all__ = ["AdminClient"]

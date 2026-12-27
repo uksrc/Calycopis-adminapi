@@ -40,6 +40,16 @@
     |       "value": 100,
     |       "units": "%"
     |       }
+    |     },
+    |     {
+    |     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+    |     "name": "@deepseek-ai/dsh",
+    |     "version": "0.2.2-rc.5",
+    |     "model": "deepseek-flash",
+    |     "contribution": {
+    |       "value": 8,
+    |       "units": "%"
+    |       }
     |     }
     |   ]
     |
@@ -48,7 +58,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>net.ivoa.calycopis</groupId>
-	<artifactId>calycopis-cecrops-python-client</artifactId>
+	<artifactId>calycopis-adminapi-python-client</artifactId>
 	<version>${revision}</version>
 	<packaging>jar</packaging>
 	<name>Calycopis admin Python client</name>
@@ -57,9 +67,9 @@
     <properties>
         <revision>0.0.0</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <calycopis.project.name>calycopis-cecrops-client</calycopis.project.name>
-        <calycopis.package.name>calycopis_cecrops_client</calycopis.package.name>
-        <calycopis.package.url>https://github.com/uksrc/Calycopis-cecrops</calycopis.package.url>
+        <calycopis.project.name>calycopis-adminapi-client</calycopis.project.name>
+        <calycopis.package.name>calycopis_adminapi_client</calycopis.package.name>
+        <calycopis.package.url>https://github.com/uksrc/Calycopis-adminapi</calycopis.package.url>
         <calycopis.package.version>${revision}</calycopis.package.version>
         <calycopis.schema.file>example.yaml</calycopis.schema.file>
         <calycopis.output.path>${project.build.directory}</calycopis.output.path>

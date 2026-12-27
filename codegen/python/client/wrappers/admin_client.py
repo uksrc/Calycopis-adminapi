@@ -27,6 +27,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 19,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -46,8 +56,8 @@ from typing import Optional
 from urllib.parse import urlparse
 from uuid import UUID
 
-from calycopis_cecrops_client import ApiClient, ApiException, Configuration
-from calycopis_cecrops_client.api import (
+from calycopis_adminapi_client import ApiClient, ApiException, Configuration
+from calycopis_adminapi_client.api import (
     AdminIdentityApi,
     ComputeAllocationsApi,
     ComputePoliciesApi,
@@ -56,15 +66,15 @@ from calycopis_cecrops_client.api import (
     StoragePoliciesApi,
     StoragePoolsApi,
 )
-from calycopis_cecrops_client.models import (
-    CecropsComputeAllocation,
-    CecropsComputeAllocationCreate,
-    CecropsStorageAllocation,
-    CecropsStorageAllocationCreate,
+from calycopis_adminapi_client.models import (
+    AdminComputeAllocation,
+    AdminComputeAllocationCreate,
+    AdminStorageAllocation,
+    AdminStorageAllocationCreate,
 )
 
 
-class CecropsAdminClient:
+class AdminClient:
     """Authenticated access to the generated Calycopis admin API classes."""
 
     def __init__(
@@ -124,13 +134,13 @@ class CecropsAdminClient:
     def create_compute_allocation(
         self,
         pool_uuid: UUID,
-        allocation: CecropsComputeAllocationCreate,
-    ) -> Optional[CecropsComputeAllocation]:
+        allocation: AdminComputeAllocationCreate,
+    ) -> Optional[AdminComputeAllocation]:
         """Create a compute allocation and return the created allocation."""
         response = self.compute_allocations.compute_pool_allocation_create_without_preload_content(
             pool_uuid, allocation
         )
-        result = self._allocation_result(response, CecropsComputeAllocation)
+        result = self._allocation_result(response, AdminComputeAllocation)
         if isinstance(result, UUID):
             return self.compute_allocations.compute_allocation_select(result)
         return result
@@ -138,13 +148,13 @@ class CecropsAdminClient:
     def create_storage_allocation(
         self,
         pool_uuid: UUID,
-        allocation: CecropsStorageAllocationCreate,
-    ) -> Optional[CecropsStorageAllocation]:
+        allocation: AdminStorageAllocationCreate,
+    ) -> Optional[AdminStorageAllocation]:
         """Create a storage allocation and return the created allocation."""
         response = self.storage_allocations.storage_pool_allocation_create_without_preload_content(
             pool_uuid, allocation
         )
-        result = self._allocation_result(response, CecropsStorageAllocation)
+        result = self._allocation_result(response, AdminStorageAllocation)
         if isinstance(result, UUID):
             return self.storage_allocations.storage_allocation_select(result)
         return result

@@ -21,11 +21,21 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 18,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
 
-name: Calycopis Cecrops packages
+name: Calycopis adminapi packages
 
 on:
   push:
@@ -69,8 +79,8 @@ jobs:
       - name: Upload the combined schema
         uses: actions/upload-artifact@v7
         with:
-          name: calycopis-cecrops-combined-schema
-          path: /tmp/${{ env.CALYCOPIS_CECROPS_SCHEMA_FILE }}
+          name: calycopis-adminapi-combined-schema
+          path: /tmp/${{ env.CALYCOPIS_ADMINAPI_SCHEMA_FILE }}
 
   build-python-client:
     needs: build-combined-schema
@@ -87,7 +97,7 @@ jobs:
       - name: Download the combined schema
         uses: actions/download-artifact@v8
         with:
-          name: calycopis-cecrops-combined-schema
+          name: calycopis-adminapi-combined-schema
           path: /tmp
 
       - name: Configure our versions
@@ -119,7 +129,7 @@ jobs:
         run: bin/buildpythonclient.sh
 
       - name: Install the Python client for testing
-        run: pip install codegen/python/client/target/dist/calycopis_cecrops_client-*.whl
+        run: pip install codegen/python/client/target/dist/calycopis_adminapi_client-*.whl
 
       - name: Run the Python client tests
         run: python -m unittest discover -s tests/python -v
@@ -127,17 +137,17 @@ jobs:
       - name: Upload the Python packages
         uses: actions/upload-artifact@v7
         with:
-          name: calycopis-cecrops-python-client
+          name: calycopis-adminapi-python-client
           path: |
             codegen/python/client/target/dist/*.whl
             codegen/python/client/target/dist/*.tar.gz
 
       - name: Publish the Python package to the UKSRC Nexus
         if: >
-          github.repository == 'uksrc/Calycopis-cecrops' &&
+          github.repository == 'uksrc/Calycopis-adminapi' &&
           github.event_name == 'push' &&
           github.ref_name == 'main' &&
-          vars.CALYCOPIS_CECROPS_PUBLISH == 'true'
+          vars.CALYCOPIS_ADMINAPI_PUBLISH == 'true'
         run: |
           twine upload \
             --repository-url https://repo.dev.uksrc.org/repository/localpypi/ \
@@ -161,7 +171,7 @@ jobs:
       - name: Download the combined schema
         uses: actions/download-artifact@v8
         with:
-          name: calycopis-cecrops-combined-schema
+          name: calycopis-adminapi-combined-schema
           path: /tmp
 
       - name: Configure our versions
@@ -187,33 +197,33 @@ jobs:
       - name: Upload the Java client
         uses: actions/upload-artifact@v7
         with:
-          name: calycopis-cecrops-java-client
-          path: codegen/java/client/target/calycopis-cecrops-client-*.jar
+          name: calycopis-adminapi-java-client
+          path: codegen/java/client/target/calycopis-adminapi-client-*.jar
 
       - name: Install our Maven settings
         if: >
-          github.repository == 'uksrc/Calycopis-cecrops' &&
+          github.repository == 'uksrc/Calycopis-adminapi' &&
           github.event_name == 'push' &&
           github.ref_name == 'main' &&
-          vars.CALYCOPIS_CECROPS_PUBLISH == 'true'
+          vars.CALYCOPIS_ADMINAPI_PUBLISH == 'true'
         run: |
           mkdir -p ~/.m2
           cp -f codegen/java/settings.xml ~/.m2/settings.xml
 
       - name: Publish the Java client to the UKSRC Nexus
         if: >
-          github.repository == 'uksrc/Calycopis-cecrops' &&
+          github.repository == 'uksrc/Calycopis-adminapi' &&
           github.event_name == 'push' &&
           github.ref_name == 'main' &&
-          vars.CALYCOPIS_CECROPS_PUBLISH == 'true'
+          vars.CALYCOPIS_ADMINAPI_PUBLISH == 'true'
         working-directory: codegen/java/client
         run: |
           ./mvnw \
             --batch-mode \
             deploy \
               -Puksrc-profile \
-              -Drevision=${{ env.CALYCOPIS_CECROPS_SPRING_VERSION }} \
-              -Dcalycopis.schema.file=/tmp/${{ env.CALYCOPIS_CECROPS_SCHEMA_FILE }}
+              -Drevision=${{ env.CALYCOPIS_ADMINAPI_SPRING_VERSION }} \
+              -Dcalycopis.schema.file=/tmp/${{ env.CALYCOPIS_ADMINAPI_SCHEMA_FILE }}
         env:
           UKSRC_REPO_USERNAME: ${{ secrets.UKSRC_REPO_USERNAME }}
           UKSRC_REPO_PASSWORD: ${{ secrets.UKSRC_REPO_PASSWORD }}
@@ -233,7 +243,7 @@ jobs:
       - name: Download the combined schema
         uses: actions/download-artifact@v8
         with:
-          name: calycopis-cecrops-combined-schema
+          name: calycopis-adminapi-combined-schema
           path: /tmp
 
       - name: Configure our versions
@@ -259,33 +269,33 @@ jobs:
       - name: Upload the Spring server stubs
         uses: actions/upload-artifact@v7
         with:
-          name: calycopis-cecrops-java-spring
-          path: codegen/java/spring/target/calycopis-cecrops-spring-*.jar
+          name: calycopis-adminapi-java-spring
+          path: codegen/java/spring/target/calycopis-adminapi-spring-*.jar
 
       - name: Install our Maven settings
         if: >
-          github.repository == 'uksrc/Calycopis-cecrops' &&
+          github.repository == 'uksrc/Calycopis-adminapi' &&
           github.event_name == 'push' &&
           github.ref_name == 'main' &&
-          vars.CALYCOPIS_CECROPS_PUBLISH == 'true'
+          vars.CALYCOPIS_ADMINAPI_PUBLISH == 'true'
         run: |
           mkdir -p ~/.m2
           cp -f codegen/java/settings.xml ~/.m2/settings.xml
 
       - name: Publish the Spring server stubs to the UKSRC Nexus
         if: >
-          github.repository == 'uksrc/Calycopis-cecrops' &&
+          github.repository == 'uksrc/Calycopis-adminapi' &&
           github.event_name == 'push' &&
           github.ref_name == 'main' &&
-          vars.CALYCOPIS_CECROPS_PUBLISH == 'true'
+          vars.CALYCOPIS_ADMINAPI_PUBLISH == 'true'
         working-directory: codegen/java/spring
         run: |
           ./mvnw \
             --batch-mode \
             deploy \
               -Puksrc-profile \
-              -Drevision=${{ env.CALYCOPIS_CECROPS_SPRING_VERSION }} \
-              -Dcalycopis.schema.file=/tmp/${{ env.CALYCOPIS_CECROPS_SCHEMA_FILE }}
+              -Drevision=${{ env.CALYCOPIS_ADMINAPI_SPRING_VERSION }} \
+              -Dcalycopis.schema.file=/tmp/${{ env.CALYCOPIS_ADMINAPI_SCHEMA_FILE }}
         env:
           UKSRC_REPO_USERNAME: ${{ secrets.UKSRC_REPO_USERNAME }}
           UKSRC_REPO_PASSWORD: ${{ secrets.UKSRC_REPO_PASSWORD }}

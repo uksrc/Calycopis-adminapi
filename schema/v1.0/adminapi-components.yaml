@@ -21,6 +21,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-27T06:06:54/2026-12-27T06:10:50",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-flash",
+#     "contribution": {
+#       "value": 23,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -42,12 +52,12 @@ info:
 components:
   schemas:
 
-    CecropsMessageItem:
+    AdminMessageItem:
       description: >-
         A structured diagnostic message based on the Message Templates
         standard. See https://messagetemplates.org/
       type: object
-      title: CecropsMessageItem
+      title: AdminMessageItem
       properties:
         kind:
           description: >-
@@ -84,7 +94,7 @@ components:
             The resulting message text.
           type: string
 
-    CecropsProblemDetails:
+    AdminProblemDetails:
       description: >-
         An RFC 9457 problem details object used for every admin error
         response. The standard members describe the problem type and this
@@ -92,7 +102,7 @@ components:
         containing structured diagnostics, and additional extension members
         are allowed.
       type: object
-      title: CecropsProblemDetails
+      title: AdminProblemDetails
       properties:
         type:
           description: >-
@@ -132,14 +142,14 @@ components:
             Optional structured diagnostic messages about this occurrence.
           type: array
           items:
-            $ref: '#/components/schemas/CecropsMessageItem'
+            $ref: '#/components/schemas/AdminMessageItem'
       additionalProperties: true
 
-    CecropsIdentityCreate:
+    AdminIdentityCreate:
       description: >-
         A request to create a local identity.
       type: object
-      title: CecropsIdentityCreate
+      title: AdminIdentityCreate
       required:
         - username
         - password
@@ -159,11 +169,11 @@ components:
           writeOnly: true
           minLength: 1
 
-    CecropsAdminIdentity:
+    AdminIdentity:
       description: >-
         The identity created by an admin request.
       type: object
-      title: CecropsAdminIdentity
+      title: AdminIdentity
       required:
         - uuid
         - username
@@ -178,41 +188,41 @@ components:
             The username of the new identity.
           type: string
 
-    CecropsUpdate:
+    AdminUpdate:
       description: >-
         Abstract base class for all admin update commands. The `kind` member
         identifies the concrete update variant and the endpoint path identifies
         the resource being changed.
       type: object
-      title: CecropsUpdate
+      title: AdminUpdate
       required:
         - kind
       discriminator:
         propertyName: kind
         mapping:
-          "uri:compute-pool-update": '#/components/schemas/CecropsComputePoolUpdate'
-          "uri:storage-pool-update": '#/components/schemas/CecropsStoragePoolUpdate'
-          "uri:compute-allocation-update": '#/components/schemas/CecropsComputeAllocationUpdate'
-          "uri:storage-allocation-update": '#/components/schemas/CecropsStorageAllocationUpdate'
-          "uri:compute-memory-floor-policy-update": '#/components/schemas/CecropsComputeMemoryFloorPolicyUpdate'
-          "uri:compute-memory-ceiling-policy-update": '#/components/schemas/CecropsComputeMemoryCeilingPolicyUpdate'
-          "uri:compute-owner-policy-update": '#/components/schemas/CecropsComputeOwnerPolicyUpdate'
-          "uri:compute-time-window-policy-update": '#/components/schemas/CecropsComputeTimeWindowPolicyUpdate'
-          "uri:storage-size-floor-policy-update": '#/components/schemas/CecropsStorageSizeFloorPolicyUpdate'
-          "uri:storage-size-ceiling-policy-update": '#/components/schemas/CecropsStorageSizeCeilingPolicyUpdate'
-          "uri:storage-owner-policy-update": '#/components/schemas/CecropsStorageOwnerPolicyUpdate'
-          "uri:storage-time-window-policy-update": '#/components/schemas/CecropsStorageTimeWindowPolicyUpdate'
+          "uri:compute-pool-update": '#/components/schemas/AdminComputePoolUpdate'
+          "uri:storage-pool-update": '#/components/schemas/AdminStoragePoolUpdate'
+          "uri:compute-allocation-update": '#/components/schemas/AdminComputeAllocationUpdate'
+          "uri:storage-allocation-update": '#/components/schemas/AdminStorageAllocationUpdate'
+          "uri:compute-memory-floor-policy-update": '#/components/schemas/AdminComputeMemoryFloorPolicyUpdate'
+          "uri:compute-memory-ceiling-policy-update": '#/components/schemas/AdminComputeMemoryCeilingPolicyUpdate'
+          "uri:compute-owner-policy-update": '#/components/schemas/AdminComputeOwnerPolicyUpdate'
+          "uri:compute-time-window-policy-update": '#/components/schemas/AdminComputeTimeWindowPolicyUpdate'
+          "uri:storage-size-floor-policy-update": '#/components/schemas/AdminStorageSizeFloorPolicyUpdate'
+          "uri:storage-size-ceiling-policy-update": '#/components/schemas/AdminStorageSizeCeilingPolicyUpdate'
+          "uri:storage-owner-policy-update": '#/components/schemas/AdminStorageOwnerPolicyUpdate'
+          "uri:storage-time-window-policy-update": '#/components/schemas/AdminStorageTimeWindowPolicyUpdate'
       properties:
         kind:
           description: >-
             The update command type identifier.
           type: string
 
-    CecropsComputePoolCreate:
+    AdminComputePoolCreate:
       description: >-
         A request to create a compute resource pool.
       type: object
-      title: CecropsComputePoolCreate
+      title: AdminComputePoolCreate
       required:
         - name
       properties:
@@ -227,11 +237,11 @@ components:
             An optional human-readable description of the pool.
           type: string
 
-    CecropsComputePool:
+    AdminComputePool:
       description: >-
         A compute resource pool.
       type: object
-      title: CecropsComputePool
+      title: AdminComputePool
       required:
         - uuid
         - name
@@ -268,14 +278,14 @@ components:
           type: string
           format: date-time
 
-    CecropsComputePoolUpdate:
+    AdminComputePoolUpdate:
       description: >-
         A command to change the priority or enabled flag of a compute pool.
         At least one of `priority` and `enabled` must be present; an absent
         member is left unchanged.
-      title: CecropsComputePoolUpdate
+      title: AdminComputePoolUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           properties:
             priority:
@@ -294,12 +304,12 @@ components:
             - required:
                 - enabled
 
-    CecropsComputeAllocationCreate:
+    AdminComputeAllocationCreate:
       description: >-
         A request to reserve compute capacity in a pool. Omitted start means
         the current time; omitted end means the allocation is open-ended.
       type: object
-      title: CecropsComputeAllocationCreate
+      title: AdminComputeAllocationCreate
       required:
         - cores
         - memory
@@ -329,11 +339,11 @@ components:
           type: string
           format: date-time
 
-    CecropsComputeAllocation:
+    AdminComputeAllocation:
       description: >-
         A compute allocation belonging to a compute pool.
       type: object
-      title: CecropsComputeAllocation
+      title: AdminComputeAllocation
       required:
         - uuid
         - pool
@@ -380,15 +390,15 @@ components:
           type: string
           format: date-time
 
-    CecropsComputeAllocationUpdate:
+    AdminComputeAllocationUpdate:
       description: >-
         A command to replace the sizes and window of a compute allocation.
         The cores and memory are required and the start and end follow the
         create semantics. A change that would leave a live reservation
         uncovered is refused by the broker.
-      title: CecropsComputeAllocationUpdate
+      title: AdminComputeAllocationUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - cores
@@ -417,12 +427,12 @@ components:
               type: string
               format: date-time
 
-    CecropsStoragePoolCreate:
+    AdminStoragePoolCreate:
       description: >-
         A request to create a storage resource pool. An omitted storage class
         defaults to VOLUME.
       type: object
-      title: CecropsStoragePoolCreate
+      title: AdminStoragePoolCreate
       required:
         - name
       properties:
@@ -445,11 +455,11 @@ components:
             - BIND
           default: VOLUME
 
-    CecropsStoragePool:
+    AdminStoragePool:
       description: >-
         A storage resource pool.
       type: object
-      title: CecropsStoragePool
+      title: AdminStoragePool
       required:
         - uuid
         - name
@@ -494,14 +504,14 @@ components:
           type: string
           format: date-time
 
-    CecropsStoragePoolUpdate:
+    AdminStoragePoolUpdate:
       description: >-
         A command to change the priority or enabled flag of a storage pool.
         At least one of `priority` and `enabled` must be present; an absent
         member is left unchanged.
-      title: CecropsStoragePoolUpdate
+      title: AdminStoragePoolUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           properties:
             priority:
@@ -520,12 +530,12 @@ components:
             - required:
                 - enabled
 
-    CecropsStorageAllocationCreate:
+    AdminStorageAllocationCreate:
       description: >-
         A request to reserve storage capacity in a pool. Omitted start means
         the current time; omitted end means the allocation is open-ended.
       type: object
-      title: CecropsStorageAllocationCreate
+      title: AdminStorageAllocationCreate
       required:
         - size
       properties:
@@ -548,11 +558,11 @@ components:
           type: string
           format: date-time
 
-    CecropsStorageAllocation:
+    AdminStorageAllocation:
       description: >-
         A storage allocation belonging to a storage pool.
       type: object
-      title: CecropsStorageAllocation
+      title: AdminStorageAllocation
       required:
         - uuid
         - pool
@@ -592,15 +602,15 @@ components:
           type: string
           format: date-time
 
-    CecropsStorageAllocationUpdate:
+    AdminStorageAllocationUpdate:
       description: >-
         A command to replace the size and window of a storage allocation. The
         size is required and the start and end follow the create semantics. A
         change that would leave live storage uncovered is refused by the
         broker.
-      title: CecropsStorageAllocationUpdate
+      title: AdminStorageAllocationUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - size
@@ -622,11 +632,11 @@ components:
               type: string
               format: date-time
 
-    CecropsComputePolicy:
+    AdminComputePolicy:
       description: >-
         Abstract base class for compute pool policy responses.
       type: object
-      title: CecropsComputePolicy
+      title: AdminComputePolicy
       required:
         - uuid
         - pool
@@ -636,10 +646,10 @@ components:
       discriminator:
         propertyName: kind
         mapping:
-          "memory-floor": '#/components/schemas/CecropsComputeMemoryFloorPolicy'
-          "memory-ceiling": '#/components/schemas/CecropsComputeMemoryCeilingPolicy'
-          "owner": '#/components/schemas/CecropsComputeOwnerPolicy'
-          "time-window": '#/components/schemas/CecropsComputeTimeWindowPolicy'
+          "memory-floor": '#/components/schemas/AdminComputeMemoryFloorPolicy'
+          "memory-ceiling": '#/components/schemas/AdminComputeMemoryCeilingPolicy'
+          "owner": '#/components/schemas/AdminComputeOwnerPolicy'
+          "time-window": '#/components/schemas/AdminComputeTimeWindowPolicy'
       properties:
         uuid:
           description: >-
@@ -665,13 +675,13 @@ components:
           type: string
           format: date-time
 
-    CecropsComputeMemoryFloorPolicy:
+    AdminComputeMemoryFloorPolicy:
       description: >-
         A compute policy that accepts a request only when the requested memory
         is at least the configured minimum.
-      title: CecropsComputeMemoryFloorPolicy
+      title: AdminComputeMemoryFloorPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicy'
+        - $ref: '#/components/schemas/AdminComputePolicy'
         - type: object
           required:
             - minimumMemory
@@ -683,13 +693,13 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeMemoryCeilingPolicy:
+    AdminComputeMemoryCeilingPolicy:
       description: >-
         A compute policy that accepts a request only when the requested memory
         is at most the configured maximum.
-      title: CecropsComputeMemoryCeilingPolicy
+      title: AdminComputeMemoryCeilingPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicy'
+        - $ref: '#/components/schemas/AdminComputePolicy'
         - type: object
           required:
             - maximumMemory
@@ -701,12 +711,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeOwnerPolicy:
+    AdminComputeOwnerPolicy:
       description: >-
         A compute policy that accepts a request only from one named owner.
-      title: CecropsComputeOwnerPolicy
+      title: AdminComputeOwnerPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicy'
+        - $ref: '#/components/schemas/AdminComputePolicy'
         - type: object
           required:
             - username
@@ -717,13 +727,13 @@ components:
               type: string
               minLength: 1
 
-    CecropsComputeTimeWindowPolicy:
+    AdminComputeTimeWindowPolicy:
       description: >-
         A compute policy that accepts a request only when its requested start
         hour is inside the configured UTC time window.
-      title: CecropsComputeTimeWindowPolicy
+      title: AdminComputeTimeWindowPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicy'
+        - $ref: '#/components/schemas/AdminComputePolicy'
         - type: object
           required:
             - startHour
@@ -745,22 +755,22 @@ components:
               minimum: 0
               maximum: 24
 
-    CecropsComputePolicyCreate:
+    AdminComputePolicyCreate:
       description: >-
         Abstract base class for compute pool policy create requests. The `kind`
         member identifies the policy kind and selects the concrete schema.
       type: object
-      title: CecropsComputePolicyCreate
+      title: AdminComputePolicyCreate
       required:
         - kind
         - name
       discriminator:
         propertyName: kind
         mapping:
-          "memory-floor": '#/components/schemas/CecropsComputeMemoryFloorPolicyCreate'
-          "memory-ceiling": '#/components/schemas/CecropsComputeMemoryCeilingPolicyCreate'
-          "owner": '#/components/schemas/CecropsComputeOwnerPolicyCreate'
-          "time-window": '#/components/schemas/CecropsComputeTimeWindowPolicyCreate'
+          "memory-floor": '#/components/schemas/AdminComputeMemoryFloorPolicyCreate'
+          "memory-ceiling": '#/components/schemas/AdminComputeMemoryCeilingPolicyCreate'
+          "owner": '#/components/schemas/AdminComputeOwnerPolicyCreate'
+          "time-window": '#/components/schemas/AdminComputeTimeWindowPolicyCreate'
       properties:
         kind:
           description: >-
@@ -772,12 +782,12 @@ components:
           type: string
           minLength: 1
 
-    CecropsComputeMemoryFloorPolicyCreate:
+    AdminComputeMemoryFloorPolicyCreate:
       description: >-
         A request to create a compute memory-floor policy.
-      title: CecropsComputeMemoryFloorPolicyCreate
+      title: AdminComputeMemoryFloorPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicyCreate'
+        - $ref: '#/components/schemas/AdminComputePolicyCreate'
         - type: object
           required:
             - minimumMemory
@@ -789,12 +799,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeMemoryCeilingPolicyCreate:
+    AdminComputeMemoryCeilingPolicyCreate:
       description: >-
         A request to create a compute memory-ceiling policy.
-      title: CecropsComputeMemoryCeilingPolicyCreate
+      title: AdminComputeMemoryCeilingPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicyCreate'
+        - $ref: '#/components/schemas/AdminComputePolicyCreate'
         - type: object
           required:
             - maximumMemory
@@ -806,12 +816,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeOwnerPolicyCreate:
+    AdminComputeOwnerPolicyCreate:
       description: >-
         A request to create a compute owner policy.
-      title: CecropsComputeOwnerPolicyCreate
+      title: AdminComputeOwnerPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicyCreate'
+        - $ref: '#/components/schemas/AdminComputePolicyCreate'
         - type: object
           required:
             - username
@@ -822,12 +832,12 @@ components:
               type: string
               minLength: 1
 
-    CecropsComputeTimeWindowPolicyCreate:
+    AdminComputeTimeWindowPolicyCreate:
       description: >-
         A request to create a compute time-window policy.
-      title: CecropsComputeTimeWindowPolicyCreate
+      title: AdminComputeTimeWindowPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsComputePolicyCreate'
+        - $ref: '#/components/schemas/AdminComputePolicyCreate'
         - type: object
           required:
             - startHour
@@ -849,11 +859,11 @@ components:
               minimum: 0
               maximum: 24
 
-    CecropsStoragePolicy:
+    AdminStoragePolicy:
       description: >-
         Abstract base class for storage pool policy responses.
       type: object
-      title: CecropsStoragePolicy
+      title: AdminStoragePolicy
       required:
         - uuid
         - pool
@@ -863,10 +873,10 @@ components:
       discriminator:
         propertyName: kind
         mapping:
-          "size-floor": '#/components/schemas/CecropsStorageSizeFloorPolicy'
-          "size-ceiling": '#/components/schemas/CecropsStorageSizeCeilingPolicy'
-          "owner": '#/components/schemas/CecropsStorageOwnerPolicy'
-          "time-window": '#/components/schemas/CecropsStorageTimeWindowPolicy'
+          "size-floor": '#/components/schemas/AdminStorageSizeFloorPolicy'
+          "size-ceiling": '#/components/schemas/AdminStorageSizeCeilingPolicy'
+          "owner": '#/components/schemas/AdminStorageOwnerPolicy'
+          "time-window": '#/components/schemas/AdminStorageTimeWindowPolicy'
       properties:
         uuid:
           description: >-
@@ -892,13 +902,13 @@ components:
           type: string
           format: date-time
 
-    CecropsStorageSizeFloorPolicy:
+    AdminStorageSizeFloorPolicy:
       description: >-
         A storage policy that accepts a request only when the requested size
         is at least the configured minimum.
-      title: CecropsStorageSizeFloorPolicy
+      title: AdminStorageSizeFloorPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicy'
+        - $ref: '#/components/schemas/AdminStoragePolicy'
         - type: object
           required:
             - minimumSize
@@ -910,13 +920,13 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageSizeCeilingPolicy:
+    AdminStorageSizeCeilingPolicy:
       description: >-
         A storage policy that accepts a request only when the requested size
         is at most the configured maximum.
-      title: CecropsStorageSizeCeilingPolicy
+      title: AdminStorageSizeCeilingPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicy'
+        - $ref: '#/components/schemas/AdminStoragePolicy'
         - type: object
           required:
             - maximumSize
@@ -928,12 +938,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageOwnerPolicy:
+    AdminStorageOwnerPolicy:
       description: >-
         A storage policy that accepts a request only from one named owner.
-      title: CecropsStorageOwnerPolicy
+      title: AdminStorageOwnerPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicy'
+        - $ref: '#/components/schemas/AdminStoragePolicy'
         - type: object
           required:
             - username
@@ -944,13 +954,13 @@ components:
               type: string
               minLength: 1
 
-    CecropsStorageTimeWindowPolicy:
+    AdminStorageTimeWindowPolicy:
       description: >-
         A storage policy that accepts a request only when its requested start
         hour is inside the configured UTC time window.
-      title: CecropsStorageTimeWindowPolicy
+      title: AdminStorageTimeWindowPolicy
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicy'
+        - $ref: '#/components/schemas/AdminStoragePolicy'
         - type: object
           required:
             - startHour
@@ -972,22 +982,22 @@ components:
               minimum: 0
               maximum: 24
 
-    CecropsStoragePolicyCreate:
+    AdminStoragePolicyCreate:
       description: >-
         Abstract base class for storage pool policy create requests. The `kind`
         member identifies the policy kind and selects the concrete schema.
       type: object
-      title: CecropsStoragePolicyCreate
+      title: AdminStoragePolicyCreate
       required:
         - kind
         - name
       discriminator:
         propertyName: kind
         mapping:
-          "size-floor": '#/components/schemas/CecropsStorageSizeFloorPolicyCreate'
-          "size-ceiling": '#/components/schemas/CecropsStorageSizeCeilingPolicyCreate'
-          "owner": '#/components/schemas/CecropsStorageOwnerPolicyCreate'
-          "time-window": '#/components/schemas/CecropsStorageTimeWindowPolicyCreate'
+          "size-floor": '#/components/schemas/AdminStorageSizeFloorPolicyCreate'
+          "size-ceiling": '#/components/schemas/AdminStorageSizeCeilingPolicyCreate'
+          "owner": '#/components/schemas/AdminStorageOwnerPolicyCreate'
+          "time-window": '#/components/schemas/AdminStorageTimeWindowPolicyCreate'
       properties:
         kind:
           description: >-
@@ -999,12 +1009,12 @@ components:
           type: string
           minLength: 1
 
-    CecropsStorageSizeFloorPolicyCreate:
+    AdminStorageSizeFloorPolicyCreate:
       description: >-
         A request to create a storage size-floor policy.
-      title: CecropsStorageSizeFloorPolicyCreate
+      title: AdminStorageSizeFloorPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicyCreate'
+        - $ref: '#/components/schemas/AdminStoragePolicyCreate'
         - type: object
           required:
             - minimumSize
@@ -1016,12 +1026,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageSizeCeilingPolicyCreate:
+    AdminStorageSizeCeilingPolicyCreate:
       description: >-
         A request to create a storage size-ceiling policy.
-      title: CecropsStorageSizeCeilingPolicyCreate
+      title: AdminStorageSizeCeilingPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicyCreate'
+        - $ref: '#/components/schemas/AdminStoragePolicyCreate'
         - type: object
           required:
             - maximumSize
@@ -1033,12 +1043,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageOwnerPolicyCreate:
+    AdminStorageOwnerPolicyCreate:
       description: >-
         A request to create a storage owner policy.
-      title: CecropsStorageOwnerPolicyCreate
+      title: AdminStorageOwnerPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicyCreate'
+        - $ref: '#/components/schemas/AdminStoragePolicyCreate'
         - type: object
           required:
             - username
@@ -1049,12 +1059,12 @@ components:
               type: string
               minLength: 1
 
-    CecropsStorageTimeWindowPolicyCreate:
+    AdminStorageTimeWindowPolicyCreate:
       description: >-
         A request to create a storage time-window policy.
-      title: CecropsStorageTimeWindowPolicyCreate
+      title: AdminStorageTimeWindowPolicyCreate
       allOf:
-        - $ref: '#/components/schemas/CecropsStoragePolicyCreate'
+        - $ref: '#/components/schemas/AdminStoragePolicyCreate'
         - type: object
           required:
             - startHour
@@ -1076,12 +1086,12 @@ components:
               minimum: 0
               maximum: 24
 
-    CecropsComputeMemoryFloorPolicyUpdate:
+    AdminComputeMemoryFloorPolicyUpdate:
       description: >-
         A command to replace a compute memory-floor policy.
-      title: CecropsComputeMemoryFloorPolicyUpdate
+      title: AdminComputeMemoryFloorPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1099,12 +1109,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeMemoryCeilingPolicyUpdate:
+    AdminComputeMemoryCeilingPolicyUpdate:
       description: >-
         A command to replace a compute memory-ceiling policy.
-      title: CecropsComputeMemoryCeilingPolicyUpdate
+      title: AdminComputeMemoryCeilingPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1122,12 +1132,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsComputeOwnerPolicyUpdate:
+    AdminComputeOwnerPolicyUpdate:
       description: >-
         A command to replace a compute owner policy.
-      title: CecropsComputeOwnerPolicyUpdate
+      title: AdminComputeOwnerPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1144,12 +1154,12 @@ components:
               type: string
               minLength: 1
 
-    CecropsComputeTimeWindowPolicyUpdate:
+    AdminComputeTimeWindowPolicyUpdate:
       description: >-
         A command to replace a compute time-window policy.
-      title: CecropsComputeTimeWindowPolicyUpdate
+      title: AdminComputeTimeWindowPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1177,12 +1187,12 @@ components:
               minimum: 0
               maximum: 24
 
-    CecropsStorageSizeFloorPolicyUpdate:
+    AdminStorageSizeFloorPolicyUpdate:
       description: >-
         A command to replace a storage size-floor policy.
-      title: CecropsStorageSizeFloorPolicyUpdate
+      title: AdminStorageSizeFloorPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1200,12 +1210,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageSizeCeilingPolicyUpdate:
+    AdminStorageSizeCeilingPolicyUpdate:
       description: >-
         A command to replace a storage size-ceiling policy.
-      title: CecropsStorageSizeCeilingPolicyUpdate
+      title: AdminStorageSizeCeilingPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1223,12 +1233,12 @@ components:
               format: int64
               minimum: 1
 
-    CecropsStorageOwnerPolicyUpdate:
+    AdminStorageOwnerPolicyUpdate:
       description: >-
         A command to replace a storage owner policy.
-      title: CecropsStorageOwnerPolicyUpdate
+      title: AdminStorageOwnerPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
@@ -1245,12 +1255,12 @@ components:
               type: string
               minLength: 1
 
-    CecropsStorageTimeWindowPolicyUpdate:
+    AdminStorageTimeWindowPolicyUpdate:
       description: >-
         A command to replace a storage time-window policy.
-      title: CecropsStorageTimeWindowPolicyUpdate
+      title: AdminStorageTimeWindowPolicyUpdate
       allOf:
-        - $ref: '#/components/schemas/CecropsUpdate'
+        - $ref: '#/components/schemas/AdminUpdate'
         - type: object
           required:
             - name
