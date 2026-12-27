@@ -158,8 +158,8 @@ python -m unittest discover -s tests/python -v
 
 ## Status
 
-status: on-hold
-details: Committed as [`c0f9a46`](https://github.com/Zarquan/Calycopis-adminapi/commit/c0f9a46947e2bb91e93b1c3b4cf5d1c9a3a03c53) on branch `20261227-zrq-adminapi-rename`; schema (11 tests) and Python client (6 tests) pass, and the Spring, Java client and Python packages build. The pull request could not be created because both available GitHub tokens returned 403 for pull-request creation. Publishing also requires the `CALYCOPIS_ADMINAPI_PUBLISH` Actions variable and a merge to `main`. Restart by creating the pull request and granting the variable; the broker update is the follow-up plan.
+status: implemented
+details: Merged as [PR #6](https://github.com/uksrc/Calycopis-adminapi/pull/6) in merge commit [`6a7fb71`](https://github.com/uksrc/Calycopis-adminapi/commit/6a7fb7155ffd0c64c95644e9ce7c840c8a469a7a); implementation commit [`c0f9a46`](https://github.com/uksrc/Calycopis-adminapi/commit/c0f9a46947e2bb91e93b1c3b4cf5d1c9a3a03c53) and status commit [`5e35759`](https://github.com/uksrc/Calycopis-adminapi/commit/5e3575928e2a3d22a0445994438911d4bd42a80a). The CI publish re-run published the Spring server stubs, Java client and Python wheel to the UKSRC Nexus. No plan items remain open; the broker update is the follow-up plan.
 
 ## AIMetrics
 
@@ -202,6 +202,16 @@ AIMetrics: [
     "model": "deepseek-flash",
     "contribution": {
       "value": 4,
+      "units": "%"
+      }
+    },
+    {
+    "timestamp": "2026-12-27T06:46:25",
+    "name": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "model": "deepseek-flash",
+    "contribution": {
+      "value": 3,
       "units": "%"
       }
     }
